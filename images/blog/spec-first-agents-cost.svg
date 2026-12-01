@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="Cost comparison: planned team about one million dollars, the same tokens without cache about 55 thousand dollars, the actual AI run about 8,800 dollars" style="background-color:#0a080e;font-family:Arial,Helvetica,sans-serif">
+<rect width="760" height="300" fill="#0a080e"/>
+<text x="20" y="28" fill="#f1e8ff" font-size="16" font-weight="bold">Cost, drawn to scale</text>
+<text x="20" y="76" fill="#f1e8ff" font-size="14" font-weight="bold">Planned team</text>
+<text x="20" y="95" fill="#c6b2ff" font-size="12">4 senior engineers x 6 months</text>
+<rect x="230" y="60" width="490.0" height="38" fill="#4a3a5e"/>
+<text x="712.0" y="85" fill="#f1e8ff" font-size="15" font-weight="bold" text-anchor="end">$1,000,000</text>
+<text x="20" y="151" fill="#f1e8ff" font-size="14" font-weight="bold">Same tokens, no cache</text>
+<text x="20" y="170" fill="#c6b2ff" font-size="12">estimate at list prices</text>
+<rect x="230" y="135" width="26.9" height="38" fill="#7a4fb0"/>
+<text x="264.9" y="160" fill="#f1e8ff" font-size="15" font-weight="bold" text-anchor="start">~$55,000</text>
+<text x="20" y="226" fill="#f1e8ff" font-size="14" font-weight="bold">Actual AI run</text>
+<text x="20" y="245" fill="#c6b2ff" font-size="12">15.5B tokens, 96% cached</text>
+<rect x="230" y="210" width="4.3" height="38" fill="#ca8bfd"/>
+<text x="242.3" y="235" fill="#f1e8ff" font-size="15" font-weight="bold" text-anchor="start">~$8,800</text>
+<text x="20" y="282" fill="#c6b2ff" font-size="12">Token costs are estimates at public list prices. The team figure uses about $500k loaded cost per engineer per year.</text>
+</svg>
