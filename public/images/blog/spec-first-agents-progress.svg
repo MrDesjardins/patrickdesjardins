@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-label="Overall progress reported in the Slack thread, from 0% at kickoff to 100% after about 63 hours" style="background-color:#0a080e;font-family:Arial,Helvetica,sans-serif">
+<rect width="760" height="420" fill="#0a080e"/>
+<text x="60" y="24" fill="#f1e8ff" font-size="16" font-weight="bold">Overall progress posted in the Slack thread</text>
+<line x1="60" x2="730" y1="360.0" y2="360.0" stroke="#2a2236" stroke-width="1"/>
+<text x="52" y="365.0" fill="#c6b2ff" font-size="13" text-anchor="end">0%</text>
+<line x1="60" x2="730" y1="280.0" y2="280.0" stroke="#2a2236" stroke-width="1"/>
+<text x="52" y="285.0" fill="#c6b2ff" font-size="13" text-anchor="end">25%</text>
+<line x1="60" x2="730" y1="200.0" y2="200.0" stroke="#2a2236" stroke-width="1"/>
+<text x="52" y="205.0" fill="#c6b2ff" font-size="13" text-anchor="end">50%</text>
+<line x1="60" x2="730" y1="120.0" y2="120.0" stroke="#2a2236" stroke-width="1"/>
+<text x="52" y="125.0" fill="#c6b2ff" font-size="13" text-anchor="end">75%</text>
+<line x1="60" x2="730" y1="40.0" y2="40.0" stroke="#2a2236" stroke-width="1"/>
+<text x="52" y="45.0" fill="#c6b2ff" font-size="13" text-anchor="end">100%</text>
+<text x="60.0" y="382" fill="#c6b2ff" font-size="13" text-anchor="middle">0 h</text>
+<text x="181.8181818181818" y="382" fill="#c6b2ff" font-size="13" text-anchor="middle">12 h</text>
+<text x="303.6363636363636" y="382" fill="#c6b2ff" font-size="13" text-anchor="middle">24 h</text>
+<text x="425.45454545454544" y="382" fill="#c6b2ff" font-size="13" text-anchor="middle">36 h</text>
+<text x="547.2727272727273" y="382" fill="#c6b2ff" font-size="13" text-anchor="middle">48 h</text>
+<text x="669.0909090909091" y="382" fill="#c6b2ff" font-size="13" text-anchor="middle">60 h</text>
+<text x="395.0" y="408" fill="#c6b2ff" font-size="13" text-anchor="middle">Hours since the kickoff message (Friday, 12:37)</text>
+<polyline points="60.0,360.0 73.7,344.0 86.4,328.0 99.1,305.6 111.7,289.6 124.5,270.4 137.3,257.6 150.0,254.4 162.5,235.2 175.3,222.4 187.9,206.4 200.7,200.0 213.4,184.0 223.6,171.2 233.8,158.4 243.9,148.8 254.2,139.2 274.4,126.4 284.7,116.8 294.8,107.2 304.9,100.8 315.1,94.4 335.4,81.6 345.6,75.2 360.8,68.8 371.0,65.6 381.2,59.2 391.4,56.0 401.4,52.8 411.6,49.6 421.7,46.4 431.9,46.4 442.0,46.4 452.2,43.2 462.4,46.4 472.6,46.4 482.7,46.4 492.8,46.4 503.0,46.4 513.1,46.4 523.3,43.2 533.5,43.2 543.6,43.2 553.8,43.2 563.9,43.2 574.1,43.2 584.4,43.2 614.7,43.2 695.5,40.0" fill="none" stroke="#ca8bfd" stroke-width="2.5"/>
+<circle cx="60.0" cy="360.0" r="2.6" fill="#f1e8ff"/>
+<circle cx="73.7" cy="344.0" r="2.6" fill="#f1e8ff"/>
+<circle cx="86.4" cy="328.0" r="2.6" fill="#f1e8ff"/>
+<circle cx="99.1" cy="305.6" r="2.6" fill="#f1e8ff"/>
+<circle cx="111.7" cy="289.6" r="2.6" fill="#f1e8ff"/>
+<circle cx="124.5" cy="270.4" r="2.6" fill="#f1e8ff"/>
+<circle cx="137.3" cy="257.6" r="2.6" fill="#f1e8ff"/>
+<circle cx="150.0" cy="254.4" r="2.6" fill="#f1e8ff"/>
+<circle cx="162.5" cy="235.2" r="2.6" fill="#f1e8ff"/>
+<circle cx="175.3" cy="222.4" r="2.6" fill="#f1e8ff"/>
+<circle cx="187.9" cy="206.4" r="2.6" fill="#f1e8ff"/>
+<circle cx="200.7" cy="200.0" r="2.6" fill="#f1e8ff"/>
+<circle cx="213.4" cy="184.0" r="2.6" fill="#f1e8ff"/>
+<circle cx="223.6" cy="171.2" r="2.6" fill="#f1e8ff"/>
+<circle cx="233.8" cy="158.4" r="2.6" fill="#f1e8ff"/>
+<circle cx="243.9" cy="148.8" r="2.6" fill="#f1e8ff"/>
+<circle cx="254.2" cy="139.2" r="2.6" fill="#f1e8ff"/>
+<circle cx="274.4" cy="126.4" r="2.6" fill="#f1e8ff"/>
+<circle cx="284.7" cy="116.8" r="2.6" fill="#f1e8ff"/>
+<circle cx="294.8" cy="107.2" r="2.6" fill="#f1e8ff"/>
+<circle cx="304.9" cy="100.8" r="2.6" fill="#f1e8ff"/>
+<circle cx="315.1" cy="94.4" r="2.6" fill="#f1e8ff"/>
+<circle cx="335.4" cy="81.6" r="2.6" fill="#f1e8ff"/>
+<circle cx="345.6" cy="75.2" r="2.6" fill="#f1e8ff"/>
+<circle cx="360.8" cy="68.8" r="2.6" fill="#f1e8ff"/>
+<circle cx="371.0" cy="65.6" r="2.6" fill="#f1e8ff"/>
+<circle cx="381.2" cy="59.2" r="2.6" fill="#f1e8ff"/>
+<circle cx="391.4" cy="56.0" r="2.6" fill="#f1e8ff"/>
+<circle cx="401.4" cy="52.8" r="2.6" fill="#f1e8ff"/>
+<circle cx="411.6" cy="49.6" r="2.6" fill="#f1e8ff"/>
+<circle cx="421.7" cy="46.4" r="2.6" fill="#f1e8ff"/>
+<circle cx="431.9" cy="46.4" r="2.6" fill="#f1e8ff"/>
+<circle cx="442.0" cy="46.4" r="2.6" fill="#f1e8ff"/>
+<circle cx="452.2" cy="43.2" r="2.6" fill="#f1e8ff"/>
+<circle cx="462.4" cy="46.4" r="2.6" fill="#f1e8ff"/>
+<circle cx="472.6" cy="46.4" r="2.6" fill="#f1e8ff"/>
+<circle cx="482.7" cy="46.4" r="2.6" fill="#f1e8ff"/>
+<circle cx="492.8" cy="46.4" r="2.6" fill="#f1e8ff"/>
+<circle cx="503.0" cy="46.4" r="2.6" fill="#f1e8ff"/>
+<circle cx="513.1" cy="46.4" r="2.6" fill="#f1e8ff"/>
+<circle cx="523.3" cy="43.2" r="2.6" fill="#f1e8ff"/>
+<circle cx="533.5" cy="43.2" r="2.6" fill="#f1e8ff"/>
+<circle cx="543.6" cy="43.2" r="2.6" fill="#f1e8ff"/>
+<circle cx="553.8" cy="43.2" r="2.6" fill="#f1e8ff"/>
+<circle cx="563.9" cy="43.2" r="2.6" fill="#f1e8ff"/>
+<circle cx="574.1" cy="43.2" r="2.6" fill="#f1e8ff"/>
+<circle cx="584.4" cy="43.2" r="2.6" fill="#f1e8ff"/>
+<circle cx="614.7" cy="43.2" r="2.6" fill="#f1e8ff"/>
+<circle cx="695.5" cy="40.0" r="2.6" fill="#f1e8ff"/>
+<text x="212.27272727272728" y="214.0" fill="#f1e8ff" font-size="13">50% after ~14 hours</text>
+<text x="395.0" y="74.39999999999998" fill="#f1e8ff" font-size="13">98-99%: the long last mile</text>
+<text x="395.0" y="92.39999999999998" fill="#f1e8ff" font-size="13">(gates, reviews, clean-clone runs)</text>
+<text x="689.4848484848485" y="32.0" fill="#f1e8ff" font-size="13" text-anchor="end">Done: ~63 h</text>
+</svg>
