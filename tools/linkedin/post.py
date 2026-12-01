@@ -9,12 +9,12 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from auth import resolve_access_token  # noqa: E402
+from history import History  # noqa: E402
 
 from social_common import (  # noqa: E402
     SCRIPT_DIR,
     build_post_url,
     format_category_hashtag,
-    find_todays_post,
     generate_gemini_text,
     get_social_content_kind,
     post_target_date_iso,
@@ -91,6 +91,7 @@ def upload_image_to_linkedin(image_path: str, person_id: str, token: str) -> str
         "https://api.linkedin.com/v2/assets?action=registerUpload",
         headers=headers,
         json=register_payload,
+        timeout=30,
     )
     response.raise_for_status()
     data = response.json()
@@ -104,6 +105,7 @@ def upload_image_to_linkedin(image_path: str, person_id: str, token: str) -> str
             upload_url,
             headers={"Authorization": f"Bearer {token}"},
             data=file_handle.read(),
+            timeout=60,
         )
         put_response.raise_for_status()
 
@@ -113,7 +115,7 @@ def upload_image_to_linkedin(image_path: str, person_id: str, token: str) -> str
 
 def post_to_linkedin(
     text: str, slug: str, token: str, asset_urn: str | None = None
-) -> None:
+) -> str:
     person_id = os.environ["LINKEDIN_PERSON_ID"]
     url = build_post_url(slug)
     if get_social_content_kind() == "philosophy":
@@ -140,12 +142,48 @@ def post_to_linkedin(
             "X-Restli-Protocol-Version": "2.0.0",
         },
         json=payload,
+        timeout=30,
     )
     response.raise_for_status()
-    print(f"Posted to LinkedIn: {response.headers.get('X-RestLi-Id', response.status_code)}")
+    post_id = response.headers.get("X-RestLi-Id") or response.json().get("id")
+    if not post_id:
+        raise RuntimeError("LinkedIn accepted the request without a post ID; reconcile posting history")
+    print(f"Posted to LinkedIn: {post_id}")
+    return post_id
 
 
-if __name__ == "__main__":
+def publish_article(title, slug, content, frontmatter, access_token, history):
+    # Fail before spending Gemini/image work, and leave unavailable articles pending.
+    wait_for_blog_post_to_be_available(title, slug, "LINKEDIN")
+    print(f"Posting pending article: {title} ({slug})")
+    body = strip_mdx(content)
+    if get_social_content_kind() == "philosophy":
+        linkedin_text = generate_philosophy_linkedin_text(title, body, format_category_hashtag(frontmatter))
+    else:
+        linkedin_text = generate_linkedin_text(title, body)
+    asset_urn = None
+    image_path = resolve_social_image(title=title, slug=slug, content=content, frontmatter=frontmatter)
+    if image_path:
+        try:
+            asset_urn = upload_image_to_linkedin(image_path, os.environ["LINKEDIN_PERSON_ID"], access_token)
+        except requests.HTTPError:
+            print("Image upload failed; falling back to text-only post")
+    key = f"{get_social_content_kind()}/{slug}"
+    history.data["posts"][key] = {"status": "sending"}
+    history.save()  # Do not send unless the reservation is durably saved.
+    try:
+        post_id = post_to_linkedin(linkedin_text, slug, access_token, asset_urn=asset_urn)
+    except requests.HTTPError as error:
+        # These responses definitively reject the request. Timeouts/5xx may not.
+        if error.response.status_code in (400, 401, 403, 404, 422, 429):
+            del history.data["posts"][key]
+            history.save()
+        raise
+    history.data["posts"][key] = {"status": "published", "id": post_id}
+    history.save()
+
+
+def main():
     required_vars = ["GEMINI_API_KEY", "LINKEDIN_PERSON_ID"]
     missing = [var_name for var_name in required_vars if not os.environ.get(var_name)]
     access_token = resolve_access_token()
@@ -156,57 +194,21 @@ if __name__ == "__main__":
         sys.exit(1)
     assert access_token is not None
 
-    title, slug, content, frontmatter = find_todays_post("LINKEDIN_POST_DATE_TZ")
-    if not title:
-        tz_label = (os.environ.get("LINKEDIN_POST_DATE_TZ") or "UTC").strip() or "UTC"
-        content_kind = get_social_content_kind()
-        print(
-            f"No {content_kind} post with date {post_target_date_iso('LINKEDIN_POST_DATE_TZ')} (calendar day in {tz_label}) found. Skipping."
-        )
-        sys.exit(0)
-    if slug is None or content is None or frontmatter is None:
-        raise RuntimeError("Matched LinkedIn post is missing slug or content")
-
-    print(f"Found today's post: {title} ({slug})")
-    body = strip_mdx(content)
-    if get_social_content_kind() == "philosophy":
-        linkedin_text = generate_philosophy_linkedin_text(
-            title, body, format_category_hashtag(frontmatter)
-        )
-    else:
-        linkedin_text = generate_linkedin_text(title, body)
-    print("Generated LinkedIn text:\n", linkedin_text)
-
-    asset_urn = None
-    image_path = resolve_social_image(
-        title=title,
-        slug=slug,
-        content=content,
-        frontmatter=frontmatter,
+    history = History()
+    pending = history.pending(
+        get_social_content_kind(), post_target_date_iso("LINKEDIN_POST_DATE_TZ"),
+        exact_date=bool(os.environ.get("SOCIAL_POST_DATE_OVERRIDE")),
     )
-    if image_path:
-        try:
-            asset_urn = upload_image_to_linkedin(
-                image_path,
-                os.environ["LINKEDIN_PERSON_ID"],
-                access_token,
-            )
-        except requests.HTTPError as error:
-            print(
-                f"Image upload failed ({error.response.status_code}), falling back to text-only post"
-            )
+    for _, slug, title, content, frontmatter in pending:
+        publish_article(title, slug, content, frontmatter, access_token, history)
+    print(f"LinkedIn catch-up complete: {len(pending)} article(s) published.")
+    return 0
 
+
+if __name__ == "__main__":
     try:
-        wait_for_blog_post_to_be_available(title, slug, "LINKEDIN")
-        post_to_linkedin(linkedin_text, slug, access_token, asset_urn=asset_urn)
-    except requests.HTTPError as error:
-        if error.response.status_code == 401:
-            print(
-                "LinkedIn token expired: run `uv run --directory tools python linkedin/rotate_token.py`"
-            )
-        else:
-            print(f"LinkedIn API error {error.response.status_code}: {error.response.text}")
-        sys.exit(1)
-    except RuntimeError as error:
-        print(str(error))
+        sys.exit(main())
+    except (requests.RequestException, RuntimeError, ValueError) as error:
+        print(f"::error::LinkedIn publishing failed: {error}")
+        print("For expired credentials run: uv run --directory tools python linkedin/rotate_token.py")
         sys.exit(1)

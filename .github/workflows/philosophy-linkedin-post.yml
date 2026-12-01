@@ -3,6 +3,13 @@ name: LinkedIn philosophy post (manual)
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: linkedin-publishing
+  cancel-in-progress: false
+
 jobs:
   post:
     # Disabled for now. Remove this guard to reactivate philosophy LinkedIn posts.
@@ -29,6 +36,7 @@ jobs:
 
       - name: Post today's philosophy essay to LinkedIn
         env:
+          GH_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           LINKEDIN_REFRESH_TOKEN: ${{ secrets.LINKEDIN_REFRESH_TOKEN }}

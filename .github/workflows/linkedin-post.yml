@@ -5,9 +5,16 @@ on:
   workflow_dispatch:
     inputs:
       date:
-        description: "Frontmatter date to post (YYYY-MM-DD). Empty = today (America/Los_Angeles)."
+        description: "Frontmatter date to retry (YYYY-MM-DD). Empty = catch up unpublished articles."
         required: false
         default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: linkedin-publishing
+  cancel-in-progress: false
 
 jobs:
   post:
@@ -33,6 +40,7 @@ jobs:
 
       - name: Post today's article to LinkedIn
         env:
+          GH_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           LINKEDIN_REFRESH_TOKEN: ${{ secrets.LINKEDIN_REFRESH_TOKEN }}

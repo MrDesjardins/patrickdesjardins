@@ -1,0 +1,13 @@
+{
+  "start_date": "2026-11-06",
+  "posts": {
+    "blog/faster-rust-builds-on-windows-with-a-few-small-adjustments": {
+      "status": "published",
+      "id": "urn:li:share:7533339805070376960"
+    },
+    "blog/an-unattended-bug-fixing-agent-temporal-jira-cloud-vm-and-draft-pull-request": {
+      "status": "published",
+      "id": "urn:li:share:7528961040609611776"
+    }
+  }
+}
