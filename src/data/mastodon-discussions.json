@@ -164,6 +164,12 @@
     }
   },
   "philosophy": {
+    "atripec-beyond-justified-true-belief": {
+      "instanceUrl": "https://mastodon.social",
+      "postedAt": "2026-12-30T23:25:21Z",
+      "statusId": "117877841671982006",
+      "statusUrl": "https://mastodon.social/@mrdesjardins/117877841671982006"
+    },
     "council-of-the-owls": {
       "instanceUrl": "https://mastodon.social",
       "postedAt": "2026-07-24T18:16:46Z",
